@@ -136,12 +136,12 @@
 						<!-- City glowing beacon & neon windows -->
 						<circle cx="361" cy="56" r="4.5" fill="#ef4444" />
 						<circle cx="361" cy="56" r="10" fill="#ef4444" opacity="0.3" />
-						{#each [
+						{#each ([
 							[348, 80, '#f87171'], [364, 80, '#38bdf8'], [348, 96, '#38bdf8'], [364, 96, '#38bdf8'],
 							[348, 112, '#38bdf8'], [364, 112, '#f87171'], [348, 128, '#94a3b8'], [364, 128, '#38bdf8'],
 							[396, 102, '#a78bfa'], [410, 102, '#38bdf8'], [396, 118, '#38bdf8'], [410, 118, '#a78bfa'],
 							[310, 124, '#38bdf8'], [320, 124, '#f87171'], [310, 140, '#94a3b8'], [438, 138, '#38bdf8']
-						] as [wx, wy, wc]}
+						] as [number, number, string][]) as [wx, wy, wc]}
 							<rect x={wx} y={wy} width="7" height="7" rx="1" fill={wc} opacity="0.88" />
 						{/each}
 
