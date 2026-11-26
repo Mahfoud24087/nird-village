@@ -456,18 +456,32 @@
 		turbine.add(poleT, rotor);
 		scene.add(turbine);
 
-		// ── Dramatic 3D Tower of the Empire ──
+		// ── Dramatic 3D Big Tech City Skyline looming beside the village ──
 		const empireGroup = new THREE.Group();
 		empireGroup.position.set(EMPIRE_POS[0], 0, EMPIRE_POS[1]);
-		const towerMain = new THREE.Mesh(new THREE.BoxGeometry(1.9, 5.6, 1.9), flatMat(0x1b2230));
-		towerMain.position.y = 2.8;
-		towerMain.castShadow = true;
-		const towerSide1 = new THREE.Mesh(new THREE.BoxGeometry(1.15, 3.4, 1.25), flatMat(0x273245));
-		towerSide1.position.set(-1.35, 1.7, 0.2);
-		towerSide1.castShadow = true;
-		const towerSide2 = new THREE.Mesh(new THREE.BoxGeometry(1.05, 2.7, 1.05), flatMat(0x273245));
-		towerSide2.position.set(1.3, 1.35, -0.2);
-		towerSide2.castShadow = true;
+		const cityTowers: [number, number, number, number, number, number][] = [
+			[0, 0, 1.9, 6.2, 1.9, 0x111827],
+			[-2.0, 0.5, 1.3, 4.2, 1.3, 0x1e293b],
+			[1.9, -0.4, 1.4, 4.8, 1.4, 0x1e293b],
+			[-3.4, -0.9, 1.1, 3.1, 1.1, 0x0f172a],
+			[0.6, -1.9, 1.2, 3.6, 1.2, 0x0f172a]
+		];
+		const neonCyan = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+		const neonRed = new THREE.MeshBasicMaterial({ color: 0xf87171 });
+		for (const [cx, cz, cw, ch, cd, col] of cityTowers) {
+			const bldg = new THREE.Mesh(new THREE.BoxGeometry(cw, ch, cd), flatMat(col));
+			bldg.position.set(cx, ch / 2, cz);
+			bldg.castShadow = true;
+			empireGroup.add(bldg);
+			// Glowing neon skyscraper windows facing the village
+			for (let row = 1; row < Math.floor(ch); row++) {
+				const wLeft = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.06), row % 2 === 0 ? neonCyan : neonRed);
+				wLeft.position.set(cx - cw * 0.22, row + 0.3, cz + cd / 2 + 0.02);
+				const wRight = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.06), row % 2 === 1 ? neonCyan : neonRed);
+				wRight.position.set(cx + cw * 0.22, row + 0.3, cz + cd / 2 + 0.02);
+				empireGroup.add(wLeft, wRight);
+			}
+		}
 		const eyeMat = new THREE.MeshStandardMaterial({
 			color: 0xef4444,
 			emissive: 0xef4444,
@@ -475,10 +489,10 @@
 			roughness: 0.15
 		});
 		const empireEye = new THREE.Mesh(new THREE.OctahedronGeometry(0.58, 0), eyeMat);
-		empireEye.position.y = 6.2;
-		const empireLight = new THREE.PointLight(0xef4444, 4, 12);
-		empireLight.position.y = 6.2;
-		empireGroup.add(towerMain, towerSide1, towerSide2, empireEye, empireLight);
+		empireEye.position.y = 6.8;
+		const empireLight = new THREE.PointLight(0xef4444, 4, 13);
+		empireLight.position.y = 6.8;
+		empireGroup.add(empireEye, empireLight);
 		scene.add(empireGroup);
 
 		// ── 7 Detailed Low-Poly Buildings with Glowing Windows ──
@@ -746,18 +760,19 @@
 			for (const b of lampBulbs) b.emissiveIntensity = dark ? 1.8 : 0.05;
 			for (const pt of lampLights) pt.intensity = dark ? 2.4 : 0;
 
-			// Star twinkle & drifting fireflies
+			// Star twinkle & rising glowing light particles (bottom -> top)
 			if (dark) {
 				starMat.opacity = 0.72 + Math.sin(tSec * 1.8) * 0.25;
 				stars.rotation.y = tSec * 0.008;
 				const posArr = ffGeo.attributes.position as THREE.BufferAttribute;
 				for (let i = 0; i < fireflyCount; i++) {
 					const s = ffSeeds[i];
+					const risingY = 0.4 + ((s.y + tSec * 0.65) % 5.5);
 					posArr.setXYZ(
 						i,
-						s.x + Math.sin(tSec * 0.9 + s.ph) * 0.55,
-						s.y + Math.sin(tSec * 1.6 + s.ph) * 0.35,
-						s.z + Math.cos(tSec * 0.8 + s.ph) * 0.55
+						s.x + Math.sin(tSec * 0.8 + s.ph) * 0.45,
+						risingY,
+						s.z + Math.cos(tSec * 0.7 + s.ph) * 0.45
 					);
 				}
 				posArr.needsUpdate = true;

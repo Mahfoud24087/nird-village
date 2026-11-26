@@ -2,13 +2,14 @@ const THEME_KEY = 'nird-village:theme';
 const LEGIBLE_KEY = 'nird-village:legible';
 
 class Prefs {
-	dark = $state(false);
+	dark = $state(true);
 	legible = $state(false);
 
 	constructor() {
 		if (typeof localStorage !== 'undefined') {
 			try {
-				this.dark = localStorage.getItem(THEME_KEY) === 'dark';
+				const saved = localStorage.getItem(THEME_KEY);
+				this.dark = saved ? saved === 'dark' : true;
 				this.legible = localStorage.getItem(LEGIBLE_KEY) === '1';
 			} catch {
 				/* ignore */

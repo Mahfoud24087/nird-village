@@ -221,6 +221,29 @@
 		transform: translateY(-22px) scale(1.5);
 	}
 }
+@keyframes rise-particle {
+	0% {
+		transform: translateY(0) scale(0.7);
+		opacity: 0;
+	}
+	15% {
+		opacity: 0.85;
+	}
+	85% {
+		opacity: 0.55;
+	}
+	100% {
+		transform: translateY(-420px) scale(1.15);
+		opacity: 0;
+	}
+}
+.particle {
+	position: absolute;
+	bottom: -12px;
+	border-radius: 9999px;
+	pointer-events: none;
+	animation: rise-particle var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
 
 /* High-legibility / dyslexia-friendly reading mode */
 html[data-legible='true'] body {
@@ -241,17 +264,26 @@ html[data-theme='dark'] {
 	color-scheme: dark;
 }
 html[data-theme='dark'] body {
-	background: #0f1722;
+	background: #0b1120;
 	color: #e6f0ea;
 }
 html[data-theme='dark'] header,
 html[data-theme='dark'] nav.fixed {
-	background: rgb(15 23 34 / 0.95) !important;
-	border-color: #243447 !important;
+	background: rgb(11 17 32 / 0.88) !important;
+	border-color: rgb(56 189 248 / 0.16) !important;
+	backdrop-filter: blur(14px);
 }
 html[data-theme='dark'] .hero-surface {
-	background: linear-gradient(180deg, #132230 0%, #0f1722 100%) !important;
-	border-color: #243447 !important;
+	background: radial-gradient(circle at 78% 22%, rgb(56 189 248 / 0.16), transparent 45%),
+		radial-gradient(circle at 18% 72%, rgb(52 211 153 / 0.14), transparent 48%),
+		linear-gradient(180deg, #0d1629 0%, #0b1120 100%) !important;
+	border-color: rgb(56 189 248 / 0.15) !important;
+}
+html[data-theme='dark'] .hero-title {
+	background: linear-gradient(105deg, #f8fafc 0%, #86efac 52%, #fde68a 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent !important;
 }
 html[data-theme='dark'] .card,
 html[data-theme='dark'] .bg-white,
@@ -259,10 +291,11 @@ html[data-theme='dark'] .bg-white\/90,
 html[data-theme='dark'] .bg-white\/95,
 html[data-theme='dark'] .bg-parchment-50,
 html[data-theme='dark'] .bg-parchment-100 {
-	background-color: #162231 !important;
+	background-color: rgb(17 27 46 / 0.86) !important;
 	background-image: none !important;
-	border-color: #283a4f !important;
+	border-color: rgb(148 163 184 / 0.18) !important;
 	color: #e6f0ea !important;
+	box-shadow: 0 8px 28px rgb(0 0 0 / 0.28);
 }
 html[data-theme='dark'] .bg-forest-50,
 html[data-theme='dark'] .bg-forest-50\/50,
